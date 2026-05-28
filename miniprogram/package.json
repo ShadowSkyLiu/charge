@@ -1,0 +1,18 @@
+{
+  "name": "huafei-miniprogram",
+  "version": "1.0.0",
+  "description": "话费等灯微信小程序",
+  "main": "app.js",
+  "scripts": {
+    "dev": "miniprogram-dev",
+    "build": "miniprogram-build"
+  },
+  "keywords": ["miniprogram", "wechat", "recharge"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "miniprogram-api-promise": "^1.0.4",
+    "vant-weapp": "^1.10.4"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,167 @@
+<view class="container">
+  <view class="carrier-section">
+    <view class="section-title">选择运营商</view>
+    <view class="carrier-tabs">
+      <view
+        class="carrier-tab {{selectedCarrier === 1 ? 'active' : ''}}"
+        bindtap="onCarrierChange"
+        data-carrier="1"
+      >
+        <image class="carrier-icon" src="/assets/images/carrier/dianxin.png" mode="aspectFit" />
+        <text>中国电信</text>
+      </view>
+      <view
+        class="carrier-tab {{selectedCarrier === 2 ? 'active' : ''}}"
+        bindtap="onCarrierChange"
+        data-carrier="2"
+      >
+        <image class="carrier-icon" src="/assets/images/carrier/liantong.png" mode="aspectFit" />
+        <text>中国联通</text>
+      </view>
+      <view
+        class="carrier-tab {{selectedCarrier === 3 ? 'active' : ''}}"
+        bindtap="onCarrierChange"
+        data-carrier="3"
+      >
+        <image class="carrier-icon" src="/assets/images/carrier/yidong.png" mode="aspectFit" />
+        <text>中国移动</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="phone-section">
+    <view class="section-title">输入手机号</view>
+    <view class="phone-input-wrapper">
+      <input
+        class="phone-input"
+        type="number"
+        maxlength="11"
+        placeholder="请输入充值手机号"
+        value="{{phone}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+  </view>
+
+  <view class="amount-section">
+    <view class="section-title">选择充值金额</view>
+    <view class="amount-grid">
+      <view
+        wx:for="{{products}}"
+        wx:key="id"
+        wx:if="{{item.carrier === selectedCarrier}}"
+        class="amount-item {{selectedProduct && selectedProduct.id === item.id ? 'selected' : ''}}"
+        bindtap="onProductSelect"
+        data-id="{{item.id}}"
+      >
+        <view class="amount-value">¥{{item.originalAmount}}</view>
+        <view class="amount-discount">节省¥{{item.discountAmount}}</view>
+        <view class="amount-tip">到账¥{{item.originalAmount}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="order-summary" wx:if="{{selectedProduct && phone.length === 11}}">
+    <view class="summary-row">
+      <text>充值号码</text>
+      <text>{{phone}}</text>
+    </view>
+    <view class="summary-row">
+      <text>运营商</text>
+      <text>{{selectedProduct.carrierName}}</text>
+    </view>
+    <view class="summary-row">
+      <text>充值金额</text>
+      <text class="highlight">¥{{selectedProduct.originalAmount}}</text>
+    </view>
+    <view class="summary-row">
+      <text>优惠</text>
+      <text class="success">-¥{{selectedProduct.discountAmount}}</text>
+    </view>
+    <view class="summary-row total">
+      <text>应付金额</text>
+      <text class="highlight">¥{{selectedProduct.saleAmount}}</text>
+    </view>
+  </view>
+
+  <view class="info-tip">
+    <text class="tip-icon">⏰</text>
+    <text>到账时间：{{selectedProduct ? selectedProduct.deliveryTime : '1-72小时'}}</text>
+  </view>
+
+  <view class="action-bar">
+    <button
+      class="recharge-btn"
+      type="primary"
+      bindtap="handleRecharge"
+      loading="{{loading}}"
+      disabled="{{loading || !phone || !selectedProduct}}"
+    >
+      立即充值
+    </button>
+  </view>
+
+  <view class="order-confirm-modal" wx:if="{{showOrderConfirm}}" catchtouchmove="preventTouchMove">
+    <view class="modal-mask" bindtap="onCloseOrderConfirm"></view>
+    <view class="modal-content">
+      <view class="modal-header">
+        <text>订单确认</text>
+        <text class="close-btn" bindtap="onCloseOrderConfirm">×</text>
+      </view>
+
+      <view class="modal-body" wx:if="{{orderData}}">
+        <view class="order-info">
+          <view class="info-item">
+            <text class="label">充值号码</text>
+            <text class="value">{{phone}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">运营商</text>
+            <text class="value">{{selectedProduct.carrierName}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">充值金额</text>
+            <text class="value">¥{{orderData.originalAmount}}</text>
+          </view>
+          <view class="info-item">
+            <text class="label">优惠金额</text>
+            <text class="value success">-¥{{orderData.discountAmount}}</text>
+          </view>
+          <view class="info-item points-row" bindtap="onPointsToggle">
+            <text class="label">使用积分</text>
+            <view class="points-control">
+              <text class="points-balance">当前可用：{{userInfo.totalPoints}}积分</text>
+              <switch checked="{{usePoints}}" color="#1890ff" />
+            </view>
+          </view>
+          <view class="info-item" wx:if="{{orderData.pointsDeduction > 0}}">
+            <text class="label">积分抵扣</text>
+            <text class="value">-¥{{orderData.pointsDeduction}}</text>
+          </view>
+          <view class="info-item total">
+            <text class="label">应付金额</text>
+            <text class="value highlight">¥{{orderData.payAmount}}</text>
+          </view>
+        </view>
+
+        <view class="delivery-tip">
+          <text>到账时间：{{selectedProduct.deliveryTime}}</text>
+        </view>
+
+        <button
+          class="pay-btn"
+          type="primary"
+          bindtap="onConfirmPay"
+          loading="{{loading}}"
+        >
+          确认支付 ¥{{orderData.payAmount}}
+        </button>
+
+        <view class="agreement-text">
+          <text>支付即表示同意</text>
+          <text class="link">《充值服务协议》</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

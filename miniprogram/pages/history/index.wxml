@@ -1,0 +1,67 @@
+<view class="container">
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="index"
+      class="tab-item {{activeTab === index ? 'active' : ''}}"
+      bindtap="onTabChange"
+      data-index="{{index}}"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <view class="order-list">
+    <view
+      wx:for="{{orderList}}"
+      wx:key="orderId"
+      class="order-card"
+    >
+      <view class="order-header">
+        <view class="carrier-info">
+          <text class="carrier-name">{{item.carrierName}}</text>
+          <text class="phone">{{item.phone}}</text>
+        </view>
+        <view class="status-badge" style="background: {{item.rechargeStatus === 2 ? '#52c41a' : item.rechargeStatus === 1 ? '#1890ff' : '#faad14'}}">
+          {{item.rechargeStatusName}}
+        </view>
+      </view>
+
+      <view class="order-body">
+        <view class="amount-row">
+          <view class="amount-item">
+            <text class="label">充值金额</text>
+            <text class="value">¥{{item.originalAmount}}</text>
+          </view>
+          <view class="amount-item">
+            <text class="label">支付金额</text>
+            <text class="value pay">¥{{item.payAmount}}</text>
+          </view>
+          <view class="amount-item">
+            <text class="label">使用积分</text>
+            <text class="value">{{item.pointsUsed}}</text>
+          </view>
+        </view>
+        <view class="time-row">
+          <text class="time-label">下单时间：{{item.createdAt}}</text>
+          <text class="time-label" wx:if="{{item.successAt}}">到账时间：{{item.successAt}}</text>
+        </view>
+      </view>
+
+      <view class="order-footer" wx:if="{{item.payStatus === 0}}">
+        <button class="pay-btn" bindtap="goToPay" data-order-id="{{item.orderId}}">
+          继续支付
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-view" wx:if="{{!loading && orderList.length === 0}}">
+    <image class="empty-icon" src="/assets/images/empty-order.png" mode="aspectFit" />
+    <text class="empty-text">暂无订单记录</text>
+  </view>
+
+  <view class="loading-more" wx:if="{{loading && orderList.length > 0}}">
+    <text>加载中...</text>
+  </view>
+</view>

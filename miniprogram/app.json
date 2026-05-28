@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/recharge/index",
+    "pages/invite/index",
+    "pages/history/index",
+    "pages/user/index",
+    "pages/invite-detail/index",
+    "pages/points/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "话费等灯",
+    "backgroundColor": "#f8f8f8",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": true
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1890ff",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/recharge/index",
+        "text": "充值",
+        "iconPath": "assets/images/tab/recharge.png",
+        "selectedIconPath": "assets/images/tab/recharge-active.png"
+      },
+      {
+        "pagePath": "pages/history/index",
+        "text": "历史",
+        "iconPath": "assets/images/tab/history.png",
+        "selectedIconPath": "assets/images/tab/history-active.png"
+      },
+      {
+        "pagePath": "pages/invite/index",
+        "text": "邀请",
+        "iconPath": "assets/images/tab/invite.png",
+        "selectedIconPath": "assets/images/tab/invite-active.png"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的",
+        "iconPath": "assets/images/tab/user.png",
+        "selectedIconPath": "assets/images/tab/user-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "useSizeHeaders": true
+}

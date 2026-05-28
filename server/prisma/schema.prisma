@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           BigInt    @id @default(autoincrement()) @db.UnsignedBigInt
+  openid       String    @unique @db.VarChar(64)
+  nickname     String?   @db.VarChar(64)
+  avatarUrl    String?   @db.VarChar(255)
+  phone        String?   @db.VarChar(11)
+  inviterId    BigInt?   @db.UnsignedBigInt
+  totalPoints  Int       @default(0)
+  status       Int       @default(1) @db.TinyInt
+  createdAt    DateTime  @default(now()) @db.DateTime
+  updatedAt    DateTime  @updatedAt @db.DateTime
+
+  inviter      User?     @relation("UserInviter", fields: [inviterId], references: [id])
+  invitees     User[]    @relation("UserInviter")
+  orders       Order[]
+  pointsRecords PointsRecord[]
+  invites      Invite[]  @relation("InviteInviter")
+  invitedBy    Invite[]  @relation("InviteInvitee")
+
+  @@index([openid])
+  @@index([inviterId])
+  @@map("user")
+}
+
+model Order {
+  id              BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  orderId         String      @unique @db.VarChar(32)
+  userId          BigInt      @db.UnsignedBigInt
+  carrier         Int         @db.TinyInt
+  phone           String      @db.VarChar(11)
+  originalAmount  Decimal     @db.Decimal(10, 2)
+  discountRate    Decimal     @default(0.0500) @db.Decimal(4, 4)
+  discountAmount  Decimal     @db.Decimal(10, 2)
+  pointsUsed      Int         @default(0)
+  pointsDeduction Decimal     @default(0.00) @db.Decimal(10, 2)
+  payAmount       Decimal     @db.Decimal(10, 2)
+  payStatus       Int         @default(0) @db.TinyInt
+  rechargeStatus  Int         @default(0) @db.TinyInt
+  createdAt       DateTime    @default(now()) @db.DateTime
+  paidAt          DateTime?   @db.DateTime
+  successAt       DateTime?   @db.DateTime
+  notifyTime      DateTime?   @db.DateTime
+
+  user            User        @relation(fields: [userId], references: [id])
+  pointsRecords   PointsRecord[]
+
+  @@index([userId])
+  @@index([phone])
+  @@index([payStatus])
+  @@index([rechargeStatus])
+  @@index([createdAt])
+  @@map("order")
+}
+
+model PointsRecord {
+  id             BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  userId         BigInt      @db.UnsignedBigInt
+  type           Int         @db.TinyInt
+  amount         Int
+  balance        Int
+  source         String?     @db.VarChar(32)
+  sourceId       BigInt?     @db.UnsignedBigInt
+  relatedUserId  BigInt?     @db.UnsignedBigInt
+  description    String?     @db.VarChar(255)
+  createdAt      DateTime    @default(now()) @db.DateTime
+
+  user           User        @relation(fields: [userId], references: [id])
+  order          Order?      @relation(fields: [orderId], references: [id])
+  orderId        BigInt?     @db.UnsignedBigInt
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+  @@map("points_record")
+}
+
+model Invite {
+  id                   BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  inviterId            BigInt      @db.UnsignedBigInt
+  inviteeId            BigInt      @db.UnsignedBigInt
+  inviteCode           String      @db.VarChar(32)
+  pointsEarned         Int         @default(0)
+  inviteeFirstRecharge Int         @default(0) @db.TinyInt
+  firstRechargePoints  Int         @default(0)
+  createdAt            DateTime    @default(now()) @db.DateTime
+
+  inviter              User        @relation("InviteInviter", fields: [inviterId], references: [id])
+  invitee              User        @relation("InviteInvitee", fields: [inviteeId], references: [id])
+
+  @@unique([inviteeId])
+  @@index([inviterId])
+  @@index([inviteCode])
+  @@map("invite")
+}
+
+model RechargeProduct {
+  id             BigInt      @id @default(autoincrement()) @db.UnsignedBigInt
+  carrier       Int         @db.TinyInt
+  originalAmount Decimal     @db.Decimal(10, 2)
+  discountRate  Decimal     @default(0.0500) @db.Decimal(4, 4)
+  discountAmount Decimal     @db.Decimal(10, 2)
+  saleAmount    Decimal     @db.Decimal(10, 2)
+  title         String      @db.VarChar(64)
+  description   String?     @db.VarChar(255)
+  rechargeSpeed String      @default("慢充") @db.VarChar(16)
+  deliveryTime  String      @default("1-72小时") @db.VarChar(32)
+  stock         Int         @default(0)
+  salesCount    Int         @default(0)
+  status        Int         @default(1) @db.TinyInt
+  sortOrder     Int         @default(0)
+  createdAt     DateTime    @default(now()) @db.DateTime
+  updatedAt     DateTime    @updatedAt @db.DateTime
+
+  @@index([carrier])
+  @@index([status])
+  @@map("recharge_product")
+}

@@ -1,0 +1,30 @@
+<view class="container">
+  <view class="header">
+    <image class="logo" src="/assets/images/logo.png" mode="aspectFit" />
+    <text class="title">话费等灯</text>
+    <text class="subtitle">话费充值，省钱神器</text>
+  </view>
+
+  <view class="inviter-box" wx:if="{{inviterInfo}}">
+    <text class="inviter-text">您的好友邀请您一起省钱充值</text>
+  </view>
+
+  <view class="login-box">
+    <button
+      class="login-btn"
+      type="primary"
+      bindtap="handleLogin"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      微信一键登录
+    </button>
+
+    <view class="agreement">
+      <text>登录即表示同意</text>
+      <text class="link">《用户协议》</text>
+      <text>和</text>
+      <text class="link">《隐私政策》</text>
+    </view>
+  </view>
+</view>

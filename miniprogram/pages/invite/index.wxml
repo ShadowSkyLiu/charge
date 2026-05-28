@@ -1,0 +1,88 @@
+<view class="container">
+  <view class="header-section">
+    <view class="header-content">
+      <text class="title">邀请好友 一起省钱</text>
+      <view class="invite-code-box">
+        <text class="label">您的专属邀请码</text>
+        <text class="code">{{inviteInfo.inviteCode}}</text>
+      </view>
+      <button class="copy-btn" bindtap="copyInviteLink">复制邀请链接</button>
+    </view>
+  </view>
+
+  <view class="rules-section">
+    <view class="section-title">邀请规则</view>
+    <view class="rule-list">
+      <view class="rule-item">
+        <text class="rule-icon">✅</text>
+        <text>每邀请1位好友注册，您获得 50 积分</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-icon">✅</text>
+        <text>好友首充成功，您再获得 100 积分</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-icon">✅</text>
+        <text>积分可抵现充值，1积分=¥0.01</text>
+      </view>
+    </view>
+    <view class="tip-box">
+      <text>💡 积分兑换：500积分 = ¥5.00 话费</text>
+    </view>
+  </view>
+
+  <view class="stats-section" wx:if="{{inviteInfo}}">
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{inviteInfo.inviteCount}}</text>
+        <text class="stat-label">邀请人数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{inviteInfo.invitePoints}}</text>
+        <text class="stat-label">邀请积分</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{inviteInfo.rechargePoints}}</text>
+        <text class="stat-label">充值奖励</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="friends-section" wx:if="{{inviteInfo && inviteInfo.friends.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">被邀请好友</text>
+      <text class="more-btn" bindtap="goToInviteDetail">查看全部 ></text>
+    </view>
+    <view class="friend-list">
+      <view
+        wx:for="{{inviteInfo.friends}}"
+        wx:key="id"
+        class="friend-item"
+      >
+        <image class="friend-avatar" src="{{item.avatarUrl || '/assets/images/default-avatar.png'}}" />
+        <view class="friend-info">
+          <text class="friend-name">{{item.nickname || '微信用户'}}</text>
+          <text class="friend-time">注册时间：{{item.registeredAt}}</text>
+        </view>
+        <view class="friend-points">
+          <text class="points">+{{item.invitePoints}}</text>
+          <text class="status" wx:if="{{item.hasRecharged}}">已充值</text>
+          <text class="status pending" wx:else>未充值</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-section" wx:if="{{!inviteInfo || inviteInfo.friends.length === 0}}">
+    <image class="empty-icon" src="/assets/images/empty-invite.png" mode="aspectFit" />
+    <text class="empty-text">暂无邀请记录</text>
+    <text class="empty-tip">快去邀请好友吧</text>
+  </view>
+
+  <view class="share-section">
+    <button class="share-btn" open-type="share">
+      <text class="share-icon">📤</text>
+      <text>分享给微信好友</text>
+    </button>
+  </view>
+</view>
