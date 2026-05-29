@@ -74,11 +74,11 @@ export class OrderController {
 
   async paymentNotify(ctx: Context) {
     try {
-      const xml = ctx.request.body;
+      const xml = ctx.request.body as unknown as string;
       const data = wechatPay.parseXml(xml);
 
       if (data.return_code === 'SUCCESS') {
-        const result = await orderService.handlePaymentCallback(
+        await orderService.handlePaymentCallback(
           data.out_trade_no,
           data.transaction_id
         );

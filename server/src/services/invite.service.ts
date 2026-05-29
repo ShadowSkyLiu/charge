@@ -23,7 +23,6 @@ export class InviteService {
     let invitePoints = 0;
     let rechargePoints = 0;
     const friends = invites.map((invite) => {
-      const points = invite.pointsEarned + invite.firstRechargePoints;
       invitePoints += invite.pointsEarned;
       if (invite.inviteeFirstRecharge === 1) {
         rechargePoints += invite.firstRechargePoints;

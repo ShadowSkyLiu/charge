@@ -21,7 +21,7 @@ export class WechatPay {
     const response = await axios.get(url, {
       params: {
         appid: this.appId,
-        secret: this.secret,
+        secret: wechatConfig.secret,
         js_code: code,
         grant_type: 'authorization_code',
       },
@@ -81,7 +81,7 @@ export class WechatPay {
       } else {
         throw new Error(result.err_code_des || '统一下单失败');
       }
-    } catch (err) {
+    } catch (err: any) {
       throw new Error(`微信支付统一下单失败: ${err.message}`);
     }
   }
@@ -126,7 +126,7 @@ export class WechatPay {
     return xml;
   }
 
-  private parseXml(xml: string): Record<string, any> {
+  public parseXml(xml: string): Record<string, any> {
     const result: Record<string, any> = {};
     const regex = /<(\w+)><!\[CDATA\[([^\]]*)\]\]><\/\1>/g;
     let match;

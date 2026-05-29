@@ -161,7 +161,7 @@ export class OrderService {
     };
   }
 
-  async handlePaymentCallback(orderId: string, transactionId: string) {
+  async handlePaymentCallback(orderId: string, _transactionId: string) {
     const order = await prisma.order.findUnique({
       where: { orderId },
     });
